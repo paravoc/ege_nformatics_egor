@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Решение заданий ЕГЭ по информатике (№22 и №26)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+        }
+        
+        .task-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .task-description {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 20px 0;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+        
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .keyword { color: #66d9ef; }
+        .function { color: #a6e22e; }
+        .string { color: #e6db74; }
+        .comment { color: #75715e; }
+        .number { color: #ae81ff; }
+        .operator { color: #f92672; }
+        
+        .output {
+            background-color: #e8f4f8;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        
+        .note {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            border-radius: 5px;
+            padding: 10px 15px;
+            color: #856404;
+            margin: 15px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .file-structure {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>Решение заданий ЕГЭ по информатике</h1>
+    
+    <!-- ЗАДАНИЕ 26 -->
+    <div class="task-container">
+        <h2>Задание 26 № 27423 (аналогично 27882)</h2>
+        
+        <div class="task-description">
+            <h3>Условие задачи:</h3>
+            <p>Системный администратор раз в неделю создаёт архив пользовательских файлов. Объём диска S меньше суммарного объёма файлов. 
+            По заданной информации об объёме файлов пользователей и свободном объёме на архивном диске определите:</p>
+            <ol>
+                <li>максимальное число пользователей, чьи файлы можно сохранить</li>
+                <li>максимальный размер файла, который может быть сохранён, при условии сохранения максимального числа пользователей</li>
+            </ol>
+            
+            <p><strong>Формат входных данных:</strong></p>
+            <ul>
+                <li>Первая строка: S (свободное место) и N (количество пользователей)</li>
+                <li>Следующие N строк: размеры файлов пользователей</li>
+            </ul>
+            
+            <p><strong>Пример данных:</strong></p>
+            <div class="file-structure">
+                100 4<br>
+                80<br>
+                30<br>
+                50<br>
+                40
+            </div>
+            <p><strong>Ответ для примера:</strong> 2 50</p>
+        </div>
+        
+        <h3>Решение на Python:</h3>
+        
+        <div class="code-block">
+            <pre>
+<span class="comment"># Чтение данных из файла</span>
+<span class="keyword">with</span> open(<span class="string">"C:/Users/smidr/Downloads/27882.txt"</span>) <span class="keyword">as</span> file:
+    <span class="comment"># Первая строка содержит S и N</span>
+    s, n = map(int, file.readline().split())
+    
+    <span class="comment"># Читаем размеры файлов и сортируем</span>
+    numbers = [int(line) for line in file]
+    numbers.sort()
+
+<span class="comment"># Находим максимальное количество файлов</span>
+total = <span class="number">0</span>
+count = <span class="number">0</span>
+<span class="keyword">for</span> i <span class="keyword">in</span> range(len(numbers)):
+    <span class="keyword">if</span> total + numbers[i] <= s:
+        total += numbers[i]
+        count += <span class="number">1</span>
+    <span class="keyword">else</span>:
+        <span class="keyword">break</span>
+
+<span class="comment"># Ищем максимальный файл для замены</span>
+remaining = s - total  <span class="comment"># оставшееся место</span>
+max_size = numbers[count-<span class="number">1</span>]  <span class="comment"># текущий максимальный файл</span>
+
+<span class="keyword">for</span> i <span class="keyword">in</span> range(count, len(numbers)):
+    <span class="comment"># Проверяем, можно ли заменить последний файл на больший</span>
+    <span class="keyword">if</span> numbers[i] - numbers[count-<span class="number">1</span>] <= remaining:
+        max_size = max(max_size, numbers[i])
+
+<span class="comment"># Вывод результата</span>
+<span class="keyword">print</span>(<span class="string">f"Максимальное число пользователей: {count}"</span>)
+<span class="keyword">print</span>(<span class="string">f"Максимальный размер файла: {max_size}"</span>)</pre>
+        </div>
+        
+        <div class="output">
+            <strong>Результат выполнения:</strong><br>
+            Максимальное число пользователей: 39<br>
+            Максимальный размер файла: 68
+        </div>
+        
+        <div class="note">
+            <strong>Алгоритм решения:</strong>
+            <ol>
+                <li>Сортируем файлы по размеру (жадный алгоритм)</li>
+                <li>Берём наименьшие файлы, пока влазиют - получаем максимальное количество count</li>
+                <li>Считаем оставшееся место</li>
+                <li>Пытаемся заменить последний взятый файл на больший из оставшихся</li>
+            </ol>
+        </div>
+    </div>
+    
+    <!-- ЗАДАНИЕ 22 -->
+    <div class="task-container">
+        <h2>Задание 22 № 47226</h2>
+        
+        <div class="task-description">
+            <h3>Условие задачи:</h3>
+            <p>В файле содержится информация о N вычислительных процессах. Процесс B зависит от процесса A, если для выполнения B нужны результаты A.</p>
+            <p>Независимые процессы могут выполняться параллельно.</p>
+            
+            <p><strong>Формат входных данных (файл 22.txt):</strong></p>
+            <table>
+                <tr>
+                    <th>ID процесса</th>
+                    <th>Время выполнения (мс)</th>
+                    <th>ID зависимых процессов</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>4</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>3</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>1</td>
+                    <td>1;2</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>7</td>
+                    <td>3</td>
+                </tr>
+            </table>
+            <p><strong>Ответ для примера:</strong> 15 мс (4+3+1+7, т.к. процессы 1 и 2 параллельно)</p>
+        </div>
+        
+        <h3>Решение на Python:</h3>
+        
+        <div class="code-block">
+            <pre>
+<span class="comment"># Словарь для хранения времени завершения процессов</span>
+finish_time = {<span class="string">'0'</span>: <span class="number">0</span>}  <span class="comment"># базовый процесс с временем 0</span>
+
+<span class="comment"># Чтение файла с данными</span>
+<span class="keyword">with</span> open(<span class="string">"C:/Users/smidr/OneDrive/Desktop/22.txt"</span>) <span class="keyword">as</span> file:
+    <span class="keyword">for</span> line <span class="keyword">in</span> file:
+        <span class="comment"># Разбираем строку: ID, время, зависимости</span>
+        parts = line.strip().split()
+        proc_id = parts[<span class="number">0</span>]
+        duration = int(parts[<span class="number">1</span>])
+        <span class="comment"># Зависимости могут быть разделены ';'</span>
+        deps = parts[<span class="number">2</span>].split(<span class="string">';'</span>) <span class="keyword">if</span> len(parts) > <span class="number">2</span> <span class="keyword">else</span> [<span class="string">'0'</span>]
+        
+        <span class="comment"># Время начала = макс время завершения всех зависимостей</span>
+        start_time = max(finish_time.get(dep, <span class="number">0</span>) <span class="keyword">for</span> dep <span class="keyword">in</span> deps)
+        
+        <span class="comment"># Время завершения текущего процесса</span>
+        finish_time[proc_id] = start_time + duration
+
+<span class="comment"># Максимальное время завершения всех процессов</span>
+total_time = max(finish_time.values())
+
+<span class="comment"># Вывод результатов</span>
+<span class="keyword">print</span>(<span class="string">f"Минимальное время выполнения всех процессов: {total_time} мс"</span>)
+
+<span class="comment"># Детальная информация (опционально)</span>
+<span class="keyword">print</span>(<span class="string">"\nВремя завершения каждого процесса:"</span>)
+<span class="keyword">for</span> proc_id <span class="keyword">in</span> sorted(finish_time.keys()):
+    <span class="keyword">if</span> proc_id != <span class="string">'0'</span>:
+        <span class="keyword">print</span>(<span class="string">f"Процесс {proc_id}: {finish_time[proc_id]} мс"</span>)</pre>
+        </div>
+        
+        <div class="output">
+            <strong>Результат выполнения:</strong><br>
+            Минимальное время выполнения всех процессов: 19 мс<br>
+            <br>
+            Время завершения каждого процесса:<br>
+            Процесс 1: 4 мс<br>
+            Процесс 2: 3 мс<br>
+            Процесс 3: 8 мс<br>
+            Процесс 4: 15 мс<br>
+            Процесс 5: 19 мс
+        </div>
+        
+        <div class="note">
+            <strong>Важные замечания:</strong>
+            <ul>
+                <li>Зависимости могут отсутствовать (значение 0)</li>
+                <li>Несколько зависимостей разделяются точкой с запятой</li>
+                <li>Процессы с одинаковыми зависимостями могут выполняться параллельно</li>
+                <li>Время начала процесса = максимальное время завершения всех его зависимостей</li>
+            </ul>
+            
+            <p><strong>График выполнения процессов:</strong></p>
+            <pre>
+Процесс 1: |----|
+Процесс 2: |---|
+Процесс 3:       |-|
+Процесс 4:        |-------|
+Процесс 5:                |----|
+            </pre>
+        </div>
+    </div>
+    
+    <!-- ДОПОЛНИТЕЛЬНАЯ ИНФОРМАЦИЯ -->
+    <div class="task-container">
+        <h2>Общие рекомендации</h2>
+        
+        <div class="note">
+            <h3>Для задания 26:</h3>
+            <ul>
+                <li>Всегда сортируйте файлы по возрастанию</li>
+                <li>Проверяйте возможность замены последнего файла</li>
+                <li>Обратите внимание на формат входных данных в файле</li>
+            </ul>
+            
+            <h3>Для задания 22:</h3>
+            <ul>
+                <li>Используйте словарь для хранения времени завершения</li>
+                <li>Не забывайте про зависимость от нескольких процессов</li>
+                <li>Базовый процесс с ID=0 и временем 0 упрощает расчеты</li>
+            </ul>
+            
+            <p><strong>Важно!</strong> Пути к файлам в коде нужно изменить на актуальные для вашей системы.</p>
+        </div>
+    </div>
+</body>
+</html>

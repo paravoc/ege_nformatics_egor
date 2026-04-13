@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Егор • Информатика и Python</title>
+  <style>
+    :root {
+      --bg-1: #08111f;
+      --bg-2: #0f1d33;
+      --panel: rgba(10, 20, 36, 0.72);
+      --panel-strong: rgba(14, 27, 48, 0.92);
+      --text: #e8f1ff;
+      --muted: #9fb3d1;
+      --line: rgba(130, 177, 255, 0.18);
+      --accent: #66b3ff;
+      --accent-2: #8b5cf6;
+      --chip: rgba(255,255,255,0.06);
+      --success: #93c5fd;
+      --shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(102,179,255,0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(139,92,246,0.18), transparent 24%),
+        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .page {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(14,27,48,0.96), rgba(18,37,66,0.9));
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: auto -60px -60px auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(102,179,255,0.28), transparent 65%);
+      pointer-events: none;
+    }
+
+    .topbar {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .brand {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff, #9bd0ff 45%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 820px;
+    }
+
+    .search {
+      min-width: min(100%, 370px);
+      flex: 1 1 320px;
+      max-width: 420px;
+    }
+
+    .search input {
+      width: 100%;
+      border: 1px solid rgba(147,197,253,0.22);
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      outline: none;
+      backdrop-filter: blur(10px);
+    }
+
+    .search input::placeholder { color: #b7c5dd; }
+    .search input:focus {
+      border-color: rgba(147,197,253,0.6);
+      box-shadow: 0 0 0 4px rgba(102,179,255,0.12);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-pill {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #d8e6ff;
+      font-size: 0.92rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 22px;
+    }
+
+    .chip {
+      border: 1px solid rgba(147,197,253,0.16);
+      background: var(--chip);
+      color: #dbe8ff;
+      border-radius: 999px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      font-size: 0.95rem;
+    }
+
+    .chip:hover,
+    .chip.active {
+      background: linear-gradient(135deg, rgba(102,179,255,0.24), rgba(139,92,246,0.18));
+      border-color: rgba(147,197,253,0.42);
+      transform: translateY(-1px);
+    }
+
+    .summary {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 0 16px 34px rgba(0,0,0,0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(147,197,253,0.35);
+      box-shadow: 0 24px 44px rgba(0,0,0,0.28);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      background: rgba(147,197,253,0.12);
+      color: #cfe5ff;
+      border: 1px solid rgba(147,197,253,0.2);
+      white-space: nowrap;
+    }
+
+    .card h2 {
+      font-size: 1.45rem;
+      line-height: 1.2;
+      color: #f4f8ff;
+      letter-spacing: -0.02em;
+      margin-top: 4px;
+    }
+
+    .points {
+      padding-left: 18px;
+      color: #d7e5fb;
+      display: grid;
+      gap: 8px;
+    }
+
+    .formula {
+      border-radius: 18px;
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.06);
+      color: #c9dcff;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .files {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: auto;
+    }
+
+    .files a {
+      color: #f4f8ff;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: 0.18s ease;
+      display: block;
+    }
+
+    .files a:hover {
+      background: rgba(102,179,255,0.12);
+      border-color: rgba(147,197,253,0.28);
+      transform: translateX(2px);
+    }
+
+    .empty {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px dashed rgba(147,197,253,0.24);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .footer {
+      margin-top: 26px;
+      color: #8ea6c7;
+      text-align: center;
+      font-size: 0.92rem;
+      padding-bottom: 18px;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 14px; }
+      .hero { padding: 20px; border-radius: 24px; }
+      .card { border-radius: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="topbar">
+        <div class="brand-wrap">
+          <div class="brand">Егор</div>
+          <p class="subtitle">Главная страница по информатике и Python: быстрый поиск по темам, урокам и практическим материалам. Всё собрано в одном месте по твоим файлам.</p>
+        </div>
+        <label class="search" aria-label="Поиск по темам и материалам">
+          <input id="searchInput" type="search" placeholder="Поиск: python, ip, логика, рекурсия, 26 задание...">
+        </label>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-pill">8 тематических карточек</div>
+        <div class="hero-pill">Python + ЕГЭ информатика</div>
+        <div class="hero-pill">Теория, практика, код</div>
+      </div>
+    </header>
+
+    <nav class="filters" aria-label="Фильтры">
+      <button class="chip active" data-filter="all" type="button">Все</button>
+      <button class="chip" data-filter="python" type="button">Python</button>
+      <button class="chip" data-filter="theory" type="button">Теория</button>
+      <button class="chip" data-filter="ege" type="button">ЕГЭ</button>
+      <button class="chip" data-filter="logic" type="button">Логика</button>
+      <button class="chip" data-filter="networks" type="button">Сети</button>
+      <button class="chip" data-filter="practice" type="button">Практика</button>
+    </nav>
+
+    <div class="summary" id="summaryText">Показано материалов: 8</div>
+
+    <main>
+      <section class="grid" id="lessonGrid">
+        <article class="card" data-category="python theory" data-search="python теория база переменные типы данных if elif else for range индексы ключи файлы open split map новичок егор">
+          <div class="card-head">
+            <span class="badge">Python</span>
+            <h2>База Python для старта</h2>
+          </div>
+          <ul class="points">
+            <li>Переменные, типы данных, условия, циклы и отступы.</li>
+            <li>Индексы, словари, работа с файлами и чтение строк.</li>
+            <li>Подходит как первая опора перед задачами ЕГЭ.</li>
+          </ul>
+          <div class="formula">int, float, str, bool · if / elif / else · for i in range() · line.strip().split()</div>
+          <div class="files">
+            <a href="с 23 февраля егор (2).html">С 23 февраля, Егор — база Python</a>
+            <a href="вся нужная теория (4).html">Вся нужная теория</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="theory ege practice" data-search="компьютерная грамотность торренты ip ipv4 ipv6 dns шлюз браузер vscode биты байты компиляция интерпретация">
+          <div class="card-head">
+            <span class="badge">Теория</span>
+            <h2>Компьютерная грамотность</h2>
+          </div>
+          <ul class="points">
+            <li>Торренты, IP, домены, DNS, браузеры и основы сетей.</li>
+            <li>VS Code, биты и байты, компиляция и интерпретация.</li>
+            <li>Полезно для общего понимания информатики и цифровой среды.</li>
+          </ul>
+          <div class="formula">1 байт = 8 бит · IPv4 = 32 бита · интерпретатор читает код построчно</div>
+          <div class="files">
+            <a href="урок 1 - комп грамотность начало (2).html">Урок 1 — компьютерная грамотность</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="ege logic theory" data-search="логика фано таблицы истинности импликация эквиваленция отрицание кодирование буквы дерево кодов">
+          <div class="card-head">
+            <span class="badge">Логика</span>
+            <h2>Фано и таблицы истинности</h2>
+          </div>
+          <ul class="points">
+            <li>Логические выражения, таблицы истинности и разбор столбцов.</li>
+            <li>Условие Фано, кодирование символов и дерево кодов.</li>
+            <li>Хорошая тема для коротких, но частых заданий ЕГЭ.</li>
+          </ul>
+          <div class="formula">¬A, A ∧ B, A ∨ B, A → B · ни одно кодовое слово не является началом другого</div>
+          <div class="files">
+            <a href="фано и таблицы истинности (2).html">Фано и таблицы истинности</a>
+            <a href="2 задание.html">Задание 2 — логика</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="ege networks theory" data-search="ip адрес маска подсети адрес сети номер компьютера двоичная запись сети егэ 13 15">
+          <div class="card-head">
+            <span class="badge">Сети</span>
+            <h2>IP-адреса и маски</h2>
+          </div>
+          <ul class="points">
+            <li>Адрес сети, маска, номер узла и двоичная запись.</li>
+            <li>Подход к задачам ЕГЭ на подсети и диапазоны адресов.</li>
+            <li>Есть теория и Python-код для проверки решений.</li>
+          </ul>
+          <div class="formula">IP ∧ MASK = адрес сети · 255.255.255.0 = /24</div>
+          <div class="files">
+            <a href="ip (2).html">IP-адреса, маски, сети</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="python ege practice" data-search="рекурсия python lru_cache recursionlimit функции задачи код memoization">
+          <div class="card-head">
+            <span class="badge">Практика</span>
+            <h2>Рекурсия в Python</h2>
+          </div>
+          <ul class="points">
+            <li>4 задачи с полными решениями на рекурсивные функции.</li>
+            <li>@lru_cache(None), sys.setrecursionlimit и базовые случаи.</li>
+            <li>Подходит для отработки задач с функцией F(n).</li>
+          </ul>
+          <div class="formula">@lru_cache(None) · базовый случай обязателен · глубокая рекурсия → setrecursionlimit()</div>
+          <div class="files">
+            <a href="рекурсия.html">Рекурсия</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="ege practice python" data-search="22 26 задания егэ процессы архив файлы зависимости сортировка словарь python">
+          <div class="card-head">
+            <span class="badge">ЕГЭ</span>
+            <h2>Задания 22 и 26</h2>
+          </div>
+          <ul class="points">
+            <li>Задание 22: процессы, зависимости и время завершения.</li>
+            <li>Задание 26: сортировка файлов и выбор максимального набора.</li>
+            <li>Есть подробные объяснения и готовый код на Python.</li>
+          </ul>
+          <div class="formula">22: старт = max(время зависимостей) · 26: сортировка + замена последнего файла</div>
+          <div class="files">
+            <a href="22 и 26 задания.html">22 и 26 задания</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="ege logic practice" data-search="2 задание логика выражения таблица истинности переменные x y z w егэ">
+          <div class="card-head">
+            <span class="badge">ЕГЭ</span>
+            <h2>Задание 2</h2>
+          </div>
+          <ul class="points">
+            <li>Отдельная карточка под логические выражения и таблицы.</li>
+            <li>Удобно, если нужно быстро потренировать только один номер.</li>
+            <li>Можно использовать как мини-повторение перед уроком.</li>
+          </ul>
+          <div class="formula">Логика, переменные, таблица истинности, восстановление порядка столбцов</div>
+          <div class="files">
+            <a href="2 задание.html">Открыть задание 2</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="python theory ege" data-search="термины python функция лямбда контейнер рекурсия список словарь множество теория">
+          <div class="card-head">
+            <span class="badge">Теория</span>
+            <h2>Справочник по терминам Python</h2>
+          </div>
+          <ul class="points">
+            <li>Короткие и понятные определения основных терминов.</li>
+            <li>Функции, лямбда, контейнеры, рекурсия и другие основы.</li>
+            <li>Подходит как шпаргалка во время повторения.</li>
+          </ul>
+          <div class="formula">def add(a, b) · lambda x: x + 1 · list / tuple / dict / set</div>
+          <div class="files">
+            <a href="вся нужная теория (4).html">Открыть справочник</a>
+          </div>
+        </article>
+      </section>
+
+      <div class="empty" id="emptyState">Ничего не найдено. Попробуй другой запрос или сбрось фильтр.</div>
+    </main>
+
+    <footer class="footer">
+      Главная страница переписана под Егора: поиск, фильтры и все основные материалы собраны в одном index.html.
+    </footer>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const chips = Array.from(document.querySelectorAll('.chip'));
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const emptyState = document.getElementById('emptyState');
+    const summaryText = document.getElementById('summaryText');
+
+    let activeFilter = 'all';
+
+    function updateView() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const categories = (card.dataset.category || '').toLowerCase();
+        const searchText = (card.dataset.search || '').toLowerCase();
+
+        const matchesFilter = activeFilter === 'all' || categories.includes(activeFilter);
+        const matchesSearch = !query || searchText.includes(query);
+        const show = matchesFilter && matchesSearch;
+
+        card.style.display = show ? '' : 'none';
+        if (show) visibleCount += 1;
+      });
+
+      summaryText.textContent = `Показано материалов: ${visibleCount}`;
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(btn => btn.classList.remove('active'));
+        chip.classList.add('active');
+        activeFilter = chip.dataset.filter;
+        updateView();
+      });
+    });
+
+    searchInput.addEventListener('input', updateView);
+    updateView();
+  </script>
+</body>
+</html>

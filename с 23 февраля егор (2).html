@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Егору-новичку 🎖️ Python с 23 февраля</title>
+    <style>
+        /* Общие праздничные настройки */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Courier New', monospace, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 30%, #0a1f2e, #0b2f1f);
+            padding: 30px 15px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Анимация салютов (тысячи искр) */
+        @keyframes firework {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-120vh) scale(2); opacity: 0; }
+        }
+        @keyframes pop {
+            0% { opacity: 0; transform: scale(0.2); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0; transform: scale(1.8); }
+        }
+
+        .firework-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .spark {
+            position: absolute;
+            bottom: -50px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ffd966;
+            box-shadow: 0 0 20px #ff4d4d, 0 0 40px #ffaa33;
+            animation: firework 6s ease-out infinite;
+        }
+
+        .spark:nth-child(1) { left: 10%; background: #ff3333; animation-delay: 0s; }
+        .spark:nth-child(2) { left: 25%; background: #ffaa33; animation-delay: 1s; width: 12px; height: 12px; }
+        .spark:nth-child(3) { left: 45%; background: #ff4d88; animation-delay: 2.5s; }
+        .spark:nth-child(4) { left: 65%; background: #66ff66; animation-delay: 0.8s; width: 6px; height: 6px; }
+        .spark:nth-child(5) { left: 80%; background: #ffb347; animation-delay: 3s; }
+        .spark:nth-child(6) { left: 15%; background: #ff1a1a; animation-delay: 2s; width: 10px; height: 10px; }
+        .spark:nth-child(7) { left: 92%; background: #ffd966; animation-delay: 1.7s; }
+        .spark:nth-child(8) { left: 38%; background: #ff5050; animation-delay: 0.3s; }
+        .spark:nth-child(9) { left: 72%; background: #ff9933; animation-delay: 2.2s; }
+        .spark:nth-child(10) { left: 52%; background: #ff66b2; animation-delay: 3.4s; }
+
+        /* красные цветы (розочки) поверх */
+        .red-flower {
+            position: fixed;
+            width: 35px;
+            height: 35px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="40" r="20" fill="%23c92a2a" /><circle cx="30" cy="60" r="18" fill="%23e03131" /><circle cx="70" cy="60" r="18" fill="%23f03e3e" /><circle cx="45" cy="75" r="15" fill="%23c92a2a" /><circle cx="55" cy="75" r="15" fill="%23a51d1d" /></svg>');
+            background-size: contain;
+            opacity: 0.7;
+            pointer-events: none;
+            z-index: 2;
+            animation: pop 5s infinite alternate ease-in-out;
+        }
+
+        .flower1 { top: 5%; left: 3%; }
+        .flower2 { bottom: 10%; right: 2%; width: 50px; height: 50px; animation-delay: 1s; }
+        .flower3 { top: 20%; right: 12%; width: 40px; height: 40px; animation-delay: 2s; }
+        .flower4 { bottom: 20%; left: 8%; width: 45px; height: 45px; animation-delay: 0.5s; }
+        .flower5 { top: 70%; left: 90%; width: 55px; height: 55px; animation-delay: 1.8s; }
+
+        /* главная плац-карточка */
+        .main-manual {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(25, 40, 20, 0.85);
+            backdrop-filter: blur(5px);
+            border: 6px double #f4c542;
+            border-radius: 70px 30px 70px 30px;
+            padding: 35px 30px;
+            box-shadow: 0 0 0 8px #9e2b2b, 0 30px 40px black;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-23 {
+            background: #b32424;
+            border-radius: 60px 10px 60px 10px;
+            padding: 25px 35px;
+            margin-bottom: 30px;
+            border: 4px solid #ffc857;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .header-23 h1 {
+            font-size: 3.5rem;
+            color: #FFE484;
+            text-shadow: 5px 5px 0 #7a2e2e;
+        }
+
+        .header-23 .badge {
+            background: black;
+            color: #f9d77e;
+            font-size: 2.5rem;
+            padding: 10px 35px;
+            border-radius: 40px;
+            border: 3px solid red;
+            transform: rotate(2deg);
+            font-weight: bold;
+        }
+
+        .grid-basics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        /* стили карточек */
+        .lesson-card {
+            background: #f6ffe0;
+            border: 5px solid #d9a413;
+            border-radius: 40px 10px 40px 10px;
+            padding: 20px 18px;
+            box-shadow: 12px 12px 0 #7a2e2e;
+            transition: 0.15s linear;
+        }
+
+        .lesson-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 16px 16px 0 #811f1f;
+        }
+
+        .lesson-card h2 {
+            background: #cc3f3f;
+            color: white;
+            display: inline-block;
+            padding: 8px 20px;
+            font-size: 2rem;
+            border-radius: 0 30px 0 30px;
+            margin-top: -40px;
+            margin-bottom: 20px;
+            border: 3px solid #f9cb67;
+        }
+
+        .code-battle {
+            background: #152015;
+            color: #d6f0b2;
+            padding: 12px 18px;
+            border-radius: 30px 5px 30px 5px;
+            font-family: 'Fira Code', monospace;
+            font-size: 1.1rem;
+            border-left: 15px solid #f4c542;
+            margin: 15px 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            box-shadow: inset 0 0 0 2px #678c51;
+        }
+
+        .info-text {
+            font-size: 1.2rem;
+            color: #1a381a;
+            background: #fff9e0;
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: 2px solid green;
+            margin: 12px 0;
+        }
+
+        .warning-note {
+            background: #be5a5a;
+            color: white;
+            padding: 12px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            border: 3px solid gold;
+            margin-top: 10px;
+        }
+
+        hr {
+            border: 4px solid #cd5c5c;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .footer-salute {
+            background: #2c4d2c;
+            border-radius: 100px 20px 100px 20px;
+            padding: 25px;
+            color: #ffdb8e;
+            font-size: 2rem;
+            text-align: center;
+            border: 5px solid #ffc857;
+        }
+
+        /* дополнительные */
+        .big-list li {
+            font-size: 1.2rem;
+            margin-left: 25px;
+            padding-left: 15px;
+            border-left: 6px solid #daa520;
+            background: #fff1bb;
+            margin-bottom: 8px;
+            border-radius: 0 15px 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Салюты (искры) -->
+    <div class="firework-container">
+        <div class="spark"></div><div class="spark"></div><div class="spark"></div><div class="spark"></div><div class="spark"></div>
+        <div class="spark"></div><div class="spark"></div><div class="spark"></div><div class="spark"></div><div class="spark"></div>
+    </div>
+
+    <!-- Красные цветы повсюду -->
+    <div class="red-flower flower1"></div>
+    <div class="red-flower flower2"></div>
+    <div class="red-flower flower3"></div>
+    <div class="red-flower flower4"></div>
+    <div class="red-flower flower5"></div>
+
+    <!-- Главный учебный штаб -->
+    <div class="main-manual">
+        <div class="header-23">
+            <h1>🇷🇺 С 23 февраля, Егор!</h1>
+            <div class="badge">ТЫ НОВИЧОК? ПОГНАЛИ!</div>
+        </div>
+
+        <!-- Сетка с базовыми типами, переменными и т.д. -->
+        <div class="grid-basics">
+            <!-- 1. Переменные и типы данных -->
+            <div class="lesson-card">
+                <h2>🔰 Переменные и типы</h2>
+                <div class="info-text">
+                    <strong>Переменная</strong> — имя для данных. Тип определяется автоматически.
+                </div>
+                <div class="code-battle">
+age = 20                  # int (целое)
+height = 1.85             # float (дробное)
+name = "Егор"             # str (строка)
+is_soldier = True         # bool (истина/ложь)
+
+# вывести тип
+print(type(age))    # &lt;class 'int'&gt;
+                </div>
+                <p class="info-text">✅ <strong>int, float, str, bool</strong> — основа разведки!</p>
+            </div>
+
+            <!-- 2. Условия (if, elif, else) и табуляция -->
+            <div class="lesson-card">
+                <h2>⚖️ if / elif / else</h2>
+                <div class="info-text">
+                    Блоки кода выделяются <strong>отступами (табуляция или 4 пробела)</strong>. Это святое!
+                </div>
+                <div class="code-battle">
+temperature = -5
+
+if temperature < 0:
+    print("Мороз! Надевай шапку!")
+elif temperature < 10:
+    print("Прохладно, но терпимо")
+else:
+    print("Тепло, можно в лёгкой куртке")
+
+# отступы решают всё — это и есть блок кода
+                </div>
+                <p>⚠️ неправильный отступ — ошибка IndentationError</p>
+            </div>
+
+            <!-- 3. Цикл for и range -->
+            <div class="lesson-card">
+                <h2>🔄 for i in range()</h2>
+                <div class="code-battle">
+# range(5) → 0,1,2,3,4
+for i in range(5):
+    print("Призывник номер", i)
+
+# range(2, 8) → с 2 до 7
+# range(1, 10, 2) → шаг 2: 1,3,5,7,9
+                </div>
+                <p><code>range(stop)</code> генерирует числа от 0 до stop-1. Экономит память.</p>
+                <div class="info-text">
+                    🔍 range(3) создаёт последовательность 0,1,2 (итерируемый объект).
+                </div>
+            </div>
+        </div>
+
+        <!-- вторая линия: доступ к элементам, табуляция, продолжение -->
+        <div style="display: flex; flex-wrap: wrap; gap: 25px; margin: 30px 0;">
+            <div style="flex: 1 1 300px; background: #ffe5b4; border-radius: 40px; padding: 20px; border: 5px solid brown;">
+                <h3 style="color:#9d2a2a; font-size:2rem;">📦 Доступ по индексу/ключу</h3>
+                <div class="code-battle" style="background:#201e14;">
+# список (индексы с 0)
+soldiers = ["Егор", "Антон", "Саша"]
+print(soldiers[0])   # Егор
+print(soldiers[-1])  # Саша (отрицательный — с конца)
+
+# словарь (ключ → значение)
+scores = {"Егор": 100, "Антон": 95}
+print(scores["Егор"])  # 100
+                </div>
+                <p>🔑 зная ключ или позицию — получишь значение!</p>
+            </div>
+            <div style="flex: 1 1 300px; background: #c5e0b4; border-radius: 40px; padding: 20px; border: 5px solid #ad4b4b;">
+                <h3 style="color:#ad3a3a;">⌨️ Табуляция = блоки</h3>
+                <p>В Python нет <strong>{фигурных скобок}</strong>. Вместо них — двоеточие и отступы.</p>
+                <div class="code-battle">
+if True:
+    print("Внутри if")      # этот блок принадлежит if
+    print("тоже внутри")
+print("уже вне блока")
+                </div>
+                <p>4 пробела — стандарт армии Python.</p>
+            </div>
+        </div>
+
+        <!-- Отдельный блок про работу с файлами (самое важное) -->
+        <hr>
+        <div style="background: #274127; border-radius: 70px; padding: 30px; border: 7px solid #efb034;">
+            <h2 style="color: white; font-size: 3rem; text-align: center;">📂 ФАЙЛЫ: боевое открытие</h2>
+            <div class="grid-basics" style="grid-template-columns: repeat(2,1fr); margin-top: 20px;">
+                <div class="lesson-card" style="background: #faf6cf;">
+                    <h2 style="background:#7a2e2e;">🛠️ open() и пути</h2>
+                    <p><strong>Почему / вместо \ ?</strong></p>
+                    <div class="code-battle">
+# Так слэши ломают строку ( \n — перенос )
+# f = open("C:\Users\egor\file.txt")  ❌
+
+# Два варианта — ВЕРНО:
+f = open("C:/Users/egor/file.txt")   # ✅/
+# или raw-строка
+f = open(r"C:\Users\egor\file.txt")  # ✅
+                    </div>
+                    <p><code>\</code> внутри обычной строки — спецсимвол (табуляция, перенос). <br> Меняй на <code>/</code> или ставь <code>r""</code>.</p>
+                </div>
+                <div class="lesson-card" style="background: #faf6cf;">
+                    <h2 style="background:#7a2e2e;">📖 чтение + for line</h2>
+                    <div class="code-battle">
+with open("soldaty.txt", encoding="utf-8") as f:
+    for line in f:
+        # strip() — убирает \\n и пробелы
+        # split() — режет строку на части
+        parts = line.strip().split()
+        # если там числа, превращаем в int
+        numbers = list(map(int, parts))
+        print(numbers)
+# with сам закроет файл (боевая дисциплина)
+                    </div>
+                    <p>✔ <strong>strip()</strong> — очищает от мусора.<br>
+                       ✔ <strong>split()</strong> — делит по пробелам (или по другому разделителю).<br>
+                       ✔ <strong>map(int, ...)</strong> — применяет int к каждому кусочку.</p>
+                </div>
+            </div>
+            <div style="background:#302218; color:#ffdcaa; padding:20px; border-radius:50px; margin-top:20px; font-size:1.5rem;">
+                🔥 for line in f — идём по строкам, как по плацу. line — очередная строка с переносом.
+            </div>
+        </div>
+
+        <!-- пояснение самых азов: ещё примеры циклов и условия -->
+        <hr>
+        <div style="background: #4f3535; border-radius: 60px; padding: 25px; margin-top: 25px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; color: white;">
+                <div style="flex: 1; min-width: 220px;">
+                    <h3 style="color:#ffcf8a;">🔁 range подробно</h3>
+                    <div class="code-battle" style="background:#2b1f1f;">
+# range(начало, конец, шаг)
+for i in range(1, 11, 2):
+    print(i)  # 1 3 5 7 9
+                    </div>
+                </div>
+                <div style="flex: 1; min-width: 220px;">
+                    <h3 style="color:#ffcf8a;">📌 enumerate — индекс+значение</h3>
+                    <div class="code-battle" style="background:#2b1f1f;">
+names = ["Егор", "Петр"]
+for idx, name in enumerate(names):
+    print(idx, name) # 0 Егор, 1 Петр
+                    </div>
+                </div>
+                <div style="flex: 1; min-width: 220px;">
+                    <h3 style="color:#ffcf8a;">📏 вложенные условия</h3>
+                    <div class="code-battle" style="background:#2b1f1f;">
+age = 20
+if age >= 18:
+    if age < 60:
+        print("годен")
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ещё раз про map и split (твой запрос) -->
+        <div style="background: #c9ae74; border-radius: 80px; margin-top: 30px; padding: 20px 30px; border: 5px solid maroon;">
+            <p style="font-size: 2rem; color: black;">🧨 <strong>Почему map(int, line.strip().split())?</strong></p>
+            <ul class="big-list">
+                <li><code>line</code> — строка из файла, например "45 12 78\n"</li>
+                <li><code>.strip()</code> — убирает "\n" → "45 12 78"</li>
+                <li><code>.split()</code> — режет по пробелам → ["45", "12", "78"]</li>
+                <li><code>map(int, ...)</code> — превращает каждый элемент в число (было "45" → 45)</li>
+                <li>оборачиваем в list(), чтобы получить список чисел [45, 12, 78]</li>
+            </ul>
+            <div class="code-battle" style="background: #181f10; color: #bcf06b;">
+with open("data.txt") as file:
+    for line in file:
+        nums = list(map(int, line.strip().split()))
+        print("сумма:", sum(nums))
+            </div>
+        </div>
+
+        <!-- финал -->
+        <div class="footer-salute">
+            🎖️ Егор, с праздником! Учи Python, защищай Родину! 🎖️
+        </div>
+        <div style="text-align: center; margin-top: 25px; color: #ffdb8e; font-size: 2rem;">
+            ✨ Салютует тебе код ✨
+        </div>
+    </div>
+</body>
+</html>

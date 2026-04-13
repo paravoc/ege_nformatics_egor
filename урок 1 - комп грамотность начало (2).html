@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЕГЭ / Информатика — Компьютерная грамотность</title>
+    <style>
+        /* ===== СБРОС И БАЗОВЫЕ НАСТРОЙКИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f2f9 100%);
+            color: #1a2b3c;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .page {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(3px);
+            border-radius: 3rem 3rem 2rem 2rem;
+            box-shadow: 0 30px 50px rgba(0, 20, 30, 0.2);
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0b3954, #2a6f97);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+            border-left: 8px solid #2a6f97;
+            padding-left: 1.5rem;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            color: #2c5779;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            padding-left: 2.2rem;
+        }
+
+        /* сетка карточек */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            padding: 1.8rem 1.8rem;
+            box-shadow: 0 12px 25px -8px rgba(0, 40, 60, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 35px -12px #1e4b6e33;
+            background: rgba(255, 255, 255, 0.95);
+            border-color: #b0d4ec;
+        }
+
+        .card h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0a3f5e;
+            margin-bottom: 1.2rem;
+            border-bottom: 3px solid #9ac7e7;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: #1d4f73;
+            margin: 0.8rem 0 0.4rem 0;
+        }
+
+        .card p {
+            margin-bottom: 0.75rem;
+            color: #1f3b4d;
+            font-size: 1.02rem;
+        }
+
+        .card ul, .card ol {
+            padding-left: 1.6rem;
+            margin: 0.8rem 0;
+            color: #1e3b4b;
+        }
+
+        .card li {
+            margin-bottom: 0.3rem;
+        }
+
+        .badge {
+            background: #d4e7f7;
+            color: #004b7a;
+            font-weight: 600;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            display: inline-block;
+            font-size: 0.9rem;
+            margin-right: 0.6rem;
+            margin-bottom: 0.6rem;
+            border: 1px solid #b1d1e8;
+        }
+
+        .accent-text {
+            background: linear-gradient(120deg, #e0f0fe, #ffffff);
+            padding: 0.9rem 1.2rem;
+            border-radius: 1.2rem;
+            border-left: 6px solid #1f6e9f;
+            font-weight: 450;
+            margin-top: 0.5rem;
+        }
+
+        .code-block {
+            background: #0f2533;
+            color: #d4edff;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            padding: 0.8rem 1.2rem;
+            border-radius: 1.2rem;
+            font-size: 0.95rem;
+            border: 1px solid #3a6e8f;
+            margin: 1rem 0;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .price-tag {
+            background: #ebf7ff;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            margin-top: 0.7rem;
+            border: 1px dashed #1476b3;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #9fc5e2, transparent);
+            margin: 1.2rem 0;
+        }
+
+        .big-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0a4b70;
+            margin-right: 0.3rem;
+        }
+
+        /* для совсем маленьких экранов */
+        @media (max-width: 500px) {
+            .page { padding: 1.5rem 1rem; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <h1>🧠 Компьютерная грамотность</h1>
+    <div class="subhead">готовимся к ЕГЭ по информатике · материалы с урока</div>
+
+    <!-- сетка карточек -->
+    <div class="grid">
+
+        <!-- Торренты -->
+        <div class="card">
+            <h2>⚡ Торренты</h2>
+            <p><strong>BitTorrent</strong> — это способ обмена файлами, где каждый кусочками скачивает и одновременно отдаёт (пиринг).</p>
+            <div class="badge">раздача</div>
+            <div class="badge">пиры</div>
+            <div class="badge">сиды</div>
+            <p><strong>Как раздаётся:</strong> Вы скачали файл — остаётесь на раздаче (сидирование). Другие люди тянут с вас кусочки. Чем больше отдаёшь, тем выше рейтинг.</p>
+            <p><strong>Зачем знать:</strong> экономия трафика, доступ к редким материалам (лекции, софт), понимание авторского права и безопасности.</p>
+            <div class="accent-text">⚙️ Магнет-ссылки вместо файлов .torrent — удобно и безопасно.</div>
+        </div>
+
+        <!-- IP-адреса, шлюз, DNS -->
+        <div class="card">
+            <h2>🌐 Сети: IP, шлюз, домены</h2>
+            <h3>IPv4 vs IPv6</h3>
+            <p><span class="badge">IPv4</span> 32 бита — вида <strong>192.168.1.1</strong> (4,3 млрд адресов, уже не хватает).</p>
+            <p><span class="badge">IPv6</span> 128 бит — вида <strong>2001:db8::1</strong> (адресов хватит на каждую песчинку).</p>
+            <h3>Основной шлюз</h3>
+            <p>Это «дверь» в интернет для устройств в локальной сети. Обычно это IP вашего роутера (например, 192.168.0.1).</p>
+            <h3>Доменные имена</h3>
+            <p>Человеку проще запомнить <code>yandex.ru</code>, чем 77.88.55.242. DNS-серверы переводят имена в IP.</p>
+            <div class="code-block">nslookup google.com   # узнать IP домена</div>
+        </div>
+
+        <!-- Компоненты ПК + цены -->
+        <div class="card">
+            <h2>🖥️ Комплектующие ПК</h2>
+            <p><strong>Процессор (CPU):</strong> мозг, чем больше ядер/частота — тем быстрее. <i>Intel i5 или Ryzen 5 — золотая середина.</i></p>
+            <p><strong>Видеокарта (GPU):</strong> для игр, рендера, нейросетей. Сейчас (2025) цены от 25 000₽ до космоса.</p>
+            <p><strong>Оперативная память (RAM):</strong> 16 ГБ уже стандарт. Частота и тайминги влияют на скорость.</p>
+            <p><strong>SSD (NVMe):</strong> грузит систему за секунды. 500 ГБ — минимум, 1 ТБ — комфортно.</p>
+            <div class="price-tag">
+                <span class="big-number">💰</span> ориентир: офисный ПК 30–45 тыс., игровой/для кодинга 80–120 тыс.
+            </div>
+            <p><strong>На что обращать внимание:</strong> совместимость (сокет материнки, блок питания с запасом), не брать самую дешёвую материнскую плату.</p>
+        </div>
+
+        <!-- VS Code + Python -->
+        <div class="card">
+            <h2>📟 VS Code — среда разработки</h2>
+            <p>Бесплатный, мощный редактор от Microsoft. Расширения на все случаи.</p>
+            <ul>
+                <li>✔ Подсветка синтаксиса для Python, JS, C++ и т.д.</li>
+                <li>✔ Автодополнение (IntelliSense)</li>
+                <li>✔ Встроенный терминал, отладчик</li>
+                <li>✔ Git внутри редактора</li>
+            </ul>
+            <p>Ставишь расширение Python — и можно писать код, запускать, видеть ошибки. Очень удобно для ЕГЭ и реальных проектов.</p>
+            <div class="accent-text">✨ Тема, иконки, шрифт — настраивается как хочешь.</div>
+        </div>
+
+        <!-- Python интерпретируемый -->
+        <div class="card">
+            <h2>🐍 Python — интерпретатор</h2>
+            <p><strong>Интерпретируемый язык:</strong> код выполняется <em>строчка за строчкой</em> сверху вниз специальной программой — интерпретатором Python.</p>
+            <p>Интерпретатор читает текст программы и сразу превращает его в команды для компьютера (байт-код / машинный код). Не нужно ждать компиляции, как в C++.</p>
+            <div class="code-block">print("Привет")   # напечатает сразу</div>
+            <p>Python — это и есть программа, которая переводит твой код в понятные процессору действия. Удобно учиться, быстро проверять гипотезы.</p>
+        </div>
+
+        <!-- Кодировки -->
+        <div class="card">
+            <h2>🔤 Кодировки</h2>
+            <p>Компьютер хранит числа. Чтобы записать текст, каждой букве сопоставляют число — это и есть <strong>кодировка</strong>.</p>
+            <p><span class="badge">ASCII</span> английские буквы, 127 символов<br>
+               <span class="badge">Windows-1251</span> историческая для русского<br>
+               <span class="badge">UTF-8</span> современный стандарт, вся Юникод (миллионы символов, включая эмодзи 😊).</p>
+            <p>Если кодировка не совпадает — видим «кракозябры»: РџСЂРёРІРµС‚. Поэтому в везде сейчас UTF-8.</p>
+            <p><strong>Зачем нужно:</strong> чтобы текст сохранялся и передавался без искажений.</p>
+        </div>
+
+        <!-- Всё — 0 и 1 -->
+        <div class="card">
+            <h2>⚡ 0 и 1 — основа всего</h2>
+            <p>Вся информация в компьютере — это <strong>биты</strong> (0 или 1).</p>
+            <p>Текст, картинки, видео, звук — всё кодируется двоичным кодом. 8 бит = байт (один символ).</p>
+            <p>Процессор оперирует электрическими сигналами: есть напряжение (1) / нет напряжения (0). Миллиарды транзисторов переключаются, создавая логику.</p>
+            <div class="code-block">Бит 🔜 байт 🔜 килобайт (1024 байта) 🔜 мегабайт...</div>
+            <p>Понимание этого помогает разобраться, почему 8 ГБ ОЗУ — это 8 × 1024³ байт, и как хранятся изображения.</p>
+        </div>
+
+        <!-- доп карточка: интернет вещей / шлюз подробнее -->
+        <div class="card">
+            <h2>📡 Ещё про шлюз и DNS</h2>
+            <p><strong>Основной шлюз (default gateway)</strong> — IP-адрес устройства, которое знает, как отправить пакеты в интернет (обычно роутер).</p>
+            <p>Если не прописан шлюз — ты в локальной сети, но не выйдешь в мир.</p>
+            <p><strong>Доменная система (DNS)</strong> как телефонная книга: вводите <code>vk.ru</code> — DNS возвращает 87.240.131.97.</p>
+            <p>Публичные DNS: Google <code>8.8.8.8</code> , Cloudflare <code>1.1.1.1</code> (быстрее, безопаснее).</p>
+            <p>IPv6 пригодится в будущем: уже сейчас многие мобильные операторы выдают IPv6-адреса.</p>
+        </div>
+
+        <!-- Подробнее про цены/комплектующие (доп инфо) -->
+        <div class="card">
+            <h2>💡 Собирая компьютер</h2>
+            <ul>
+                <li><strong>Материнская плата:</strong> от неё зависит, какой процессор вставишь и сколько планок RAM.</li>
+                <li><strong>Блок питания:</strong> лучше брать с запасом 20-30% (например, для системы 400 Вт — бери 550 Вт).</li>
+                <li><strong>Охлаждение:</strong> для игр и тяжёлых задач нужно башенное, не боксовое.</li>
+                <li><strong>SSD обязательно:</strong> даже старый ноутбук с SSD летает.</li>
+            </ul>
+            <p>Следить за новинками: сайты типа <em>overclockers.ru, dns-shop.ru</em> (для ориентира по ценам).</p>
+            <div class="accent-text">💸 Видеокарты сейчас дороги, но для сдачи ЕГЭ и программирования хватит встроенной графики (если не игры).</div>
+        </div>
+
+        <!-- Visual Studio code фишки -->
+        <div class="card">
+            <h2>🧩 VS Code — плагины</h2>
+            <p><strong>Обязательно:</strong> Python (от Microsoft), Pylance, Prettier, Bracket Pair Colorizer, Material Icon Theme.</p>
+            <p>Встроенный терминал (Ctrl+` ) — можно запускать <code>python script.py</code> не выходя из редактора.</p>
+            <p>Умная подсветка синтаксиса сразу показывает ошибки, подсказывает названия функций. Экономит кучу времени.</p>
+        </div>
+
+        <!-- Двоичная система подробнее -->
+        <div class="card">
+            <h2>🧮 Биты и байты наглядно</h2>
+            <p>1 бит — 0 или 1.<br>1 байт = 8 бит = 256 комбинаций (0–255). Этого хватает на один символ.</p>
+            <p>Мегабайт (МБ) = 1024 КБ ~ миллион байт. Гигабайт = 1024 МБ.</p>
+            <p>Фотография с телефона ~ 3-5 МБ. Фильм в HD ~ 4-7 ГБ.</p>
+            <p>Вся цифровая информация — просто очень длинная последовательность нулей и единиц.</p>
+        </div>
+
+        <!-- Интерпретация еще раз просто -->
+        <div class="card">
+            <h2>🔄 Интерпретация vs компиляция</h2>
+            <p><strong>Интерпретатор</strong> (Python, JavaScript) построчно читает и выполняет код. Удобно для отладки.</p>
+            <p><strong>Компилятор</strong> (C++, Go) сначала переводит всю программу в машинный код, потом запускает. Быстрее работает, но дольше разрабатывать.</p>
+            <p>Python скрывает сложность памяти, поэтому идеален для начала и для ЕГЭ.</p>
+        </div>
+    </div> <!-- конец grid -->
+
+    <!-- тонкий разделитель просто для красоты -->
+    <hr>
+    <p style="text-align: center; opacity: 0.7; font-size: 0.95rem;">вся информация для подготовки · материалы с урока</p>
+</div> <!-- конец page -->
+</body>
+</html>
